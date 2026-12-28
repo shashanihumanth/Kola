@@ -206,7 +206,7 @@ function herbariumPoster() {
     [254, 266, -48, 0.48],
     [260, 232, -134, 0.4],
   ]
-    .map(([x, y, deg, scale], index) => leaf(x, y, deg, scale, index === 3 ? VERM : COBALT))
+    .map(([x, y, deg, scale]) => leaf(x, y, deg, scale, COBALT))
     .join('');
 
   const sideLeaves = [
@@ -216,7 +216,7 @@ function herbariumPoster() {
     [200, 572, -132, 0.5],
     [184, 522, -166, 0.42],
   ]
-    .map(([x, y, deg, scale], index) => leaf(x, y, deg, scale, index === 2 ? VERM : COBALT))
+    .map(([x, y, deg, scale]) => leaf(x, y, deg, scale, COBALT))
     .join('');
 
   const berries = [

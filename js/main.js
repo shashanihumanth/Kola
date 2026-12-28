@@ -1,5 +1,6 @@
 import { initHero } from './hero.js';
 import { initAnatomy } from './anatomy.js';
+import { initShowcase } from './showcase.js';
 
 const header = document.querySelector('#site-header');
 const menuToggle = document.querySelector('.menu-toggle');
@@ -39,3 +40,4 @@ if (year) year.textContent = String(new Date().getFullYear());
 
 initHero();
 initAnatomy();
+initShowcase();
