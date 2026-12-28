@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Press — Bespoke commercial paper press &amp; fine-art print house</title>
+  <meta name="description" content="Press is a bespoke commercial paper press and fine-art print house. Short-run posters, editions and commissions on four stocks, printed sheet by sheet with exact registration.">
+  <meta name="color-scheme" content="light">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/CustomEase.min.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="reg-mark" viewBox="0 0 16 16">
+      <circle cx="8" cy="8" r="4.5" fill="none" stroke="currentColor" stroke-width="1"/>
+      <path d="M8 0.5v3M8 12.5v3M0.5 8h3M12.5 8h3" fill="none" stroke="currentColor" stroke-width="1"/>
+      <circle cx="8" cy="8" r="1" fill="currentColor"/>
+    </symbol>
+  </svg>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Press — home">
+        <span class="brand-word">Press</span>
+        <svg class="crosshair brand-mark" aria-hidden="true" focusable="false"><use href="#reg-mark"></use></svg>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="menu-label">Menu</span>
+        <svg class="menu-icon" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false">
+          <path class="menu-line menu-line--top" d="M3 6h12"/>
+          <path class="menu-line menu-line--bottom" d="M3 12h12"/>
+        </svg>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="#process">Process</a>
+        <a href="#posters">Posters</a>
+        <a href="#stock">Stock</a>
+        <a href="#inquire">Inquire</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <div class="hero-head">
+          <p class="section-label">
+            <svg class="crosshair" aria-hidden="true" focusable="false"><use href="#reg-mark"></use></svg>
+            Bespoke commercial press &amp; fine-art print house
+          </p>
+          <h1 class="wordmark" id="hero-title" data-parallax="-10">Press</h1>
+        </div>
+        <div class="hero-body">
+          <div class="hero-copy">
+            <p class="lede">Short-run posters, editions and commissions on four stocks, printed sheet by sheet with exact registration.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#inquire">Commission a run</a>
+              <a class="btn btn-secondary" href="#posters">See the specimens</a>
+            </div>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <canvas id="press-canvas" width="600" height="600"></canvas>
+            <svg class="hero-crop hero-crop--tl" data-parallax="18" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1" focusable="false">
+              <path d="M1 1h14M1 1v14"/><circle cx="18" cy="18" r="4.5"/>
+            </svg>
+            <svg class="hero-crop hero-crop--tr" data-parallax="18" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1" focusable="false">
+              <path d="M35 1H21M35 1v14"/><circle cx="18" cy="18" r="4.5"/>
+            </svg>
+            <svg class="hero-crop hero-crop--bl" data-parallax="24" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1" focusable="false">
+              <path d="M1 35h14M1 35V21"/><circle cx="18" cy="18" r="4.5"/>
+            </svg>
+            <svg class="hero-crop hero-crop--br" data-parallax="24" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1" focusable="false">
+              <path d="M35 35H21M35 35V21"/><circle cx="18" cy="18" r="4.5"/>
+            </svg>
+            <span class="hero-ghost" data-parallax="-12">Offset</span>
+            <p class="hero-caption mono">
+              <span data-ink-pass>Ink pass 01 — Key</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="anatomy" id="process" aria-labelledby="process-title">
+      <div class="container anatomy-head">
+        <p class="section-label">
+          <svg class="crosshair" aria-hidden="true" focusable="false"><use href="#reg-mark"></use></svg>
+          01 — Process
+        </p>
+        <div class="section-intro">
+          <h2 id="process-title">From stock to registered sheet</h2>
+          <p class="lede">A run starts as raw stock. In the press it becomes four plates, each carrying one ink, then snaps back into exact registration.</p>
+        </div>
+      </div>
+      <div class="anatomy-track" data-anatomy-track>
+        <div class="anatomy-pin" data-anatomy-pin>
+          <div class="container anatomy-layout">
+            <div class="anatomy-figures">
+              <figure class="anatomy-figure anatomy-figure--stock" data-stage="stock">
+                <div class="stock-sheet" data-stock-sheet>
+                  <span class="sheet-crop sheet-crop--tl" aria-hidden="true"></span>
+                  <span class="sheet-crop sheet-crop--tr" aria-hidden="true"></span>
+                  <span class="sheet-crop sheet-crop--bl" aria-hidden="true"></span>
+                  <span class="sheet-crop sheet-crop--br" aria-hidden="true"></span>
+                </div>
+                <figcaption class="mono">01 — Raw stock feeds in</figcaption>
+              </figure>
+              <figure class="anatomy-figure anatomy-figure--plates" data-stage="plates">
+                <div class="plate-stack" data-plate-stack></div>
+                <ul class="plate-legend mono" data-plate-legend></ul>
+                <figcaption class="mono">02 — Split into four plates</figcaption>
+              </figure>
+              <figure class="anatomy-figure anatomy-figure--registered" data-stage="registered">
+                <div class="registered-sheet" data-registered-sheet></div>
+                <figcaption class="mono">03 — Back in registration</figcaption>
+              </figure>
+            </div>
+            <aside class="anatomy-meta">
+              <p class="readout mono">Registration <span class="readout-value" data-readout>000%</span></p>
+              <div class="cmyk-target" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none" focusable="false">
+                  <g stroke-width="1.5">
+                    <g stroke="#00AEEF"><circle cx="18" cy="18" r="6"/><path d="M18 7v22M7 18h22"/></g>
+                    <g stroke="#EC008C"><circle cx="46" cy="18" r="6"/><path d="M46 7v22M35 18h22"/></g>
+                    <g stroke="#FFF200"><circle cx="18" cy="46" r="6"/><path d="M18 35v22M7 46h22"/></g>
+                    <g stroke="#141413"><circle cx="46" cy="46" r="6"/><path d="M46 35v22M35 46h22"/></g>
+                  </g>
+                  <circle cx="32" cy="32" r="1.5" fill="#141413"/>
+                </svg>
+                <p class="cmyk-target-label mono">CMYK target<br>Cyan · Magenta · Yellow · Key</p>
+              </div>
+              <ol class="stage-list" aria-label="Anatomy stages">
+                <li data-step="stock"><span class="stage-index mono">01</span><span>Raw stock</span></li>
+                <li data-step="plates"><span class="stage-index mono">02</span><span>Four plates</span></li>
+                <li data-step="registration"><span class="stage-index mono">03</span><span>Registration</span></li>
+              </ol>
+              <p class="stage-note" data-stage-note>Raw stock feeds in from the pile. Nothing is printed yet.</p>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="showcase" id="posters" aria-labelledby="posters-title">
+      <div class="container">
+        <div class="showcase-head">
+          <p class="section-label">
+            <svg class="crosshair" aria-hidden="true" focusable="false"><use href="#reg-mark"></use></svg>
+            02 — Posters
+          </p>
+          <div class="section-intro">
+            <h2 id="posters-title">Specimens from the bench</h2>
+            <p class="lede">Six posters, one press. Filter by category, set a format, and open any sheet to read its specification.</p>
+          </div>
+        </div>
+        <div class="showcase-controls">
+          <div class="control-group">
+            <p class="control-label" id="filter-label">Category</p>
+            <div class="filter-row" role="group" aria-labelledby="filter-label">
+              <button type="button" class="filter-chip" data-filter="All" aria-pressed="true">All</button>
+              <button type="button" class="filter-chip" data-filter="Exhibition" aria-pressed="false">Exhibition</button>
+              <button type="button" class="filter-chip" data-filter="Typographic" aria-pressed="false">Typographic</button>
+              <button type="button" class="filter-chip" data-filter="Botanical" aria-pressed="false">Botanical</button>
+              <button type="button" class="filter-chip" data-filter="Architectural" aria-pressed="false">Architectural</button>
+              <button type="button" class="filter-chip" data-filter="Concert" aria-pressed="false">Concert</button>
+              <button type="button" class="filter-chip" data-filter="Cartographic" aria-pressed="false">Cartographic</button>
+            </div>
+          </div>
+          <div class="control-group">
+            <p class="control-label" id="format-label">Format</p>
+            <div class="format-row" role="radiogroup" aria-labelledby="format-label">
+              <label class="format-option">
+                <input type="radio" name="format" value="A3" checked>
+                <span>A3</span>
+              </label>
+              <label class="format-option">
+                <input type="radio" name="format" value="A2">
+                <span>A2</span>
+              </label>
+              <label class="format-option">
+                <input type="radio" name="format" value="B1">
+                <span>B1</span>
+              </label>
+              <label class="format-option">
+                <input type="radio" name="format" value="Custom">
+                <span>Custom</span>
+              </label>
+            </div>
+          </div>
+        </div>
+        <div class="format-readout-row">
+          <p class="dimension-readout mono" data-dimension-readout aria-live="polite">A3 — 297 × 420 mm</p>
+          <div class="custom-dims" data-custom-dims hidden>
+            <label class="field">
+              <span>Width (mm)</span>
+              <input type="number" inputmode="numeric" name="width" min="100" max="2000" step="1" value="500" data-width>
+            </label>
+            <span class="dim-sep" aria-hidden="true">×</span>
+            <label class="field">
+              <span>Height (mm)</span>
+              <input type="number" inputmode="numeric" name="height" min="100" max="2000" step="1" value="700" data-height>
+            </label>
+            <p class="field-hint mono">100–2000 mm</p>
+          </div>
+        </div>
+        <p class="filter-status mono" data-filter-status role="status">6 posters</p>
+        <ul class="poster-grid" data-poster-grid></ul>
+      </div>
+    </section>
+
+    <section class="stock" id="stock" aria-labelledby="stock-title">
+      <div class="container">
+        <div class="stock-head">
+          <p class="section-label">
+            <svg class="crosshair" aria-hidden="true" focusable="false"><use href="#reg-mark"></use></svg>
+            03 — Stock
+          </p>
+          <div class="section-intro">
+            <h2 id="stock-title">Four stocks, chosen for the ink</h2>
+            <p class="lede">Each stock takes ink differently. The matrix shows weight, surface, formats, finish and turnaround for every sheet Press prints on.</p>
+          </div>
+        </div>
+        <div class="stock-table-wrap">
+          <table class="stock-table">
+            <caption class="visually-hidden">Press stock specifications</caption>
+            <colgroup>
+              <col>
+              <col>
+              <col>
+              <col>
+              <col>
+              <col>
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col">Stock</th>
+                <th scope="col">Weight</th>
+                <th scope="col">Surface</th>
+                <th scope="col">Formats</th>
+                <th scope="col">Finish</th>
+                <th scope="col">Turnaround</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-stock="cotton-rag">
+                <th scope="row">
+                  <span class="stock-name">
+                    <span class="stock-swatch" data-swatch="cotton-rag" aria-hidden="true"></span>
+                    <span>Cotton Rag</span>
+                  </span>
+                </th>
+                <td data-label="Weight">320gsm</td>
+                <td data-label="Surface">Matte, cotton rag</td>
+                <td data-label="Formats">A3, A2, B1, Custom</td>
+                <td data-label="Finish">Deckled edge</td>
+                <td data-label="Turnaround">4–5 working days</td>
+              </tr>
+              <tr data-stock="uncoated-natural">
+                <th scope="row">
+                  <span class="stock-name">
+                    <span class="stock-swatch" data-swatch="uncoated-natural" aria-hidden="true"></span>
+                    <span>Uncoated Natural</span>
+                  </span>
+                </th>
+                <td data-label="Weight">250gsm</td>
+                <td data-label="Surface">Uncoated, natural white</td>
+                <td data-label="Formats">A3, A2, B1, Custom</td>
+                <td data-label="Finish">Trimmed</td>
+                <td data-label="Turnaround">3–5 working days</td>
+              </tr>
+              <tr data-stock="recycled-kraft">
+                <th scope="row">
+                  <span class="stock-name">
+                    <span class="stock-swatch" data-swatch="recycled-kraft" aria-hidden="true"></span>
+                    <span>Recycled Kraft</span>
+                  </span>
+                </th>
+                <td data-label="Weight">300gsm</td>
+                <td data-label="Surface">Uncoated, kraft fibre</td>
+                <td data-label="Formats">A3, A2, B1, Custom</td>
+                <td data-label="Finish">Uncoated</td>
+                <td data-label="Turnaround">4 working days</td>
+              </tr>
+              <tr data-stock="newsprint">
+                <th scope="row">
+                  <span class="stock-name">
+                    <span class="stock-swatch" data-swatch="newsprint" aria-hidden="true"></span>
+                    <span>Newsprint</span>
+                  </span>
+                </th>
+                <td data-label="Weight">90gsm</td>
+                <td data-label="Surface">Uncoated, absorbent</td>
+                <td data-label="Formats">A3, A2, B1, Custom</td>
+                <td data-label="Finish">Folded</td>
+                <td data-label="Turnaround">2 working days</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="stock-cta">
+          <p>Send the run spec and get a straight answer on stock, format and turnaround.</p>
+          <a class="btn btn-primary" data-stock-inquire href="mailto:hello@press.example?subject=Stock%20inquiry">Ask about stock</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="inquire">
+    <div class="container">
+      <p class="section-label">
+        <svg class="crosshair" aria-hidden="true" focusable="false"><use href="#reg-mark"></use></svg>
+        04 — Inquire
+      </p>
+      <div class="footer-grid">
+        <div class="footer-copy">
+          <h2>Commission a run</h2>
+          <p>Send the format, stock and finish. Press replies with a quote and turnaround.</p>
+          <a class="footer-email" data-commission-inquire href="mailto:hello@press.example?subject=Commission%20inquiry">hello@press.example</a>
+        </div>
+        <p class="footer-wordmark" aria-hidden="true">Press</p>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span data-year>2026</span> Press</p>
+        <p class="mono">Short-run paper press &amp; fine-art print house</p>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="poster-dialog" data-poster-dialog aria-labelledby="dialog-title" aria-modal="true">
+    <div class="dialog-panel">
+      <header class="dialog-head">
+        <p class="section-label">
+          <svg class="crosshair" aria-hidden="true" focusable="false"><use href="#reg-mark"></use></svg>
+          Specimen
+        </p>
+        <button type="button" class="icon-button" data-dialog-close aria-label="Close poster">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <path d="M4 4l10 10M14 4L4 14"/>
+          </svg>
+        </button>
+      </header>
+      <div class="dialog-body">
+        <div class="dialog-poster">
+          <div class="dialog-sheet" data-dialog-sheet></div>
+        </div>
+        <div class="dialog-spec">
+          <svg class="crosshair dialog-stamp" aria-hidden="true" focusable="false"><use href="#reg-mark"></use></svg>
+          <h2 id="dialog-title" data-dialog-title></h2>
+          <p class="dialog-category mono" data-dialog-category></p>
+          <dl class="spec-list" data-dialog-specs></dl>
+          <a class="btn btn-primary" data-dialog-inquire href="mailto:hello@press.example?subject=Poster%20inquiry">Inquire about this poster</a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <svg class="grain" aria-hidden="true" focusable="false">
+    <filter id="paper-grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.08  0 0 0 0 0.08  0 0 0 0 0.08  0 0 0 0.9 0"/>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#paper-grain)"/>
+  </svg>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

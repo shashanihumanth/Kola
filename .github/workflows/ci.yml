@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          for file in js/*.js; do
+            node --check "$file"
+          done
+      - name: Smoke check the static site
+        run: |
+          python3 -m http.server 8000 --bind 127.0.0.1 &
+          sleep 1
+          curl -fsS http://127.0.0.1:8000/ | grep -q 'id="press-canvas"'
+          curl -fsS http://127.0.0.1:8000/ | grep -q 'data-poster-grid'
+          curl -fsS http://127.0.0.1:8000/styles.css -o /dev/null
+          for file in js/*.js; do
+            curl -fsS "http://127.0.0.1:8000/$file" -o /dev/null
+          done
