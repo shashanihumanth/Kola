@@ -1,4 +1,5 @@
 import { initHero } from './hero.js';
+import { initAnatomy } from './anatomy.js';
 
 const header = document.querySelector('#site-header');
 const menuToggle = document.querySelector('.menu-toggle');
@@ -37,3 +38,4 @@ const year = document.querySelector('[data-year]');
 if (year) year.textContent = String(new Date().getFullYear());
 
 initHero();
+initAnatomy();

@@ -500,6 +500,235 @@ h2 {
   gap: 12px;
 }
 
+
+/* Anatomy */
+
+.anatomy-head {
+  padding-bottom: 8px;
+}
+
+.anatomy-track {
+  position: relative;
+  height: 300vh;
+}
+
+.anatomy-pin {
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.anatomy-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 48px;
+  align-items: center;
+  width: 100%;
+}
+
+.anatomy-figures {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  aspect-ratio: 5 / 7;
+  margin-inline: auto;
+}
+
+.anatomy-figure {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.anatomy-figure--stock {
+  opacity: 1;
+}
+
+.anatomy-figure figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  text-align: center;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.stock-sheet,
+.plate-stack,
+.registered-sheet {
+  position: absolute;
+  top: 20px;
+  left: 13%;
+  right: 13%;
+  aspect-ratio: 500 / 707;
+}
+
+.stock-sheet {
+  background: var(--sheet);
+  border: 1px solid var(--hairline);
+  box-shadow:
+    0 1px 2px rgba(20, 20, 19, 0.06),
+    0 20px 36px -28px rgba(20, 20, 19, 0.35);
+}
+
+.sheet-crop {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  color: rgba(20, 20, 19, 0.45);
+}
+
+.sheet-crop--tl {
+  top: 12px;
+  left: 12px;
+  border-top: 1px solid currentColor;
+  border-left: 1px solid currentColor;
+}
+
+.sheet-crop--tr {
+  top: 12px;
+  right: 12px;
+  border-top: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+}
+
+.sheet-crop--bl {
+  bottom: 12px;
+  left: 12px;
+  border-bottom: 1px solid currentColor;
+  border-left: 1px solid currentColor;
+}
+
+.sheet-crop--br {
+  right: 12px;
+  bottom: 12px;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+}
+
+.plate {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.plate-art {
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: multiply;
+}
+
+.plate-art svg,
+.registered-sheet svg {
+  width: 100%;
+  height: 100%;
+}
+
+.plate-legend {
+  position: absolute;
+  left: 13%;
+  right: 13%;
+  bottom: 44px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.plate-legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.plate-chip {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border: 1px solid rgba(20, 20, 19, 0.2);
+}
+
+.registered-sheet {
+  background: #F7F2E8;
+  box-shadow:
+    0 1px 2px rgba(20, 20, 19, 0.06),
+    0 20px 36px -28px rgba(20, 20, 19, 0.35);
+}
+
+.anatomy-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.readout {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--hairline);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.readout-value {
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.stage-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stage-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  font-size: 14px;
+  color: var(--muted);
+  transition:
+    color var(--dur-feedback) var(--ease),
+    background-color var(--dur-feedback) var(--ease),
+    border-color var(--dur-feedback) var(--ease);
+}
+
+.stage-index {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.stage-list li.is-active {
+  color: var(--ink);
+  background: var(--wash);
+  border-color: var(--hairline);
+}
+
+.stage-note {
+  max-width: 34ch;
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
 /* Footer */
 
 .site-footer {
@@ -650,6 +879,114 @@ h2 {
   .footer-bottom {
     margin-top: 32px;
   }
+
+  .anatomy-track {
+    height: auto;
+  }
+
+  .anatomy-pin {
+    display: block;
+    min-height: 0;
+  }
+
+  .anatomy-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .anatomy-figures {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    gap: 44px;
+    width: 100%;
+    max-width: none;
+    aspect-ratio: auto;
+  }
+
+  .anatomy-figure {
+    position: static;
+    inset: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .anatomy-figure figcaption {
+    position: static;
+  }
+
+  .stock-sheet,
+  .plate-stack,
+  .registered-sheet {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    width: min(80%, 280px);
+  }
+
+  .plate--c { transform: translate3d(-8%, -6%, 0); }
+  .plate--m { transform: translate3d(8%, -6%, 0); }
+  .plate--y { transform: translate3d(-8%, 6%, 0); }
+  .plate--k { transform: translate3d(8%, 6%, 0); }
+
+  .stage-list {
+    display: none;
+  }
+
+  .stage-note {
+    max-width: none;
+  }
+
+}
+
+
+/* Static anatomy state: reduced motion or no GSAP */
+
+.anatomy.is-static .anatomy-track {
+  height: auto;
+}
+
+.anatomy.is-static .anatomy-pin {
+  display: block;
+  min-height: 0;
+  padding-block: 24px 0;
+}
+
+.anatomy.is-static .anatomy-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.anatomy.is-static .anatomy-figures {
+  width: 100%;
+  max-width: 380px;
+}
+
+.anatomy.is-static .anatomy-figure--stock,
+.anatomy.is-static .anatomy-figure--plates {
+  display: none;
+}
+
+.anatomy.is-static .anatomy-figure--registered {
+  display: block;
+  opacity: 1;
+}
+
+.anatomy.is-static .anatomy-meta {
+  width: 100%;
+  max-width: 420px;
+}
+
+.anatomy.is-static .stage-list {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -669,4 +1006,46 @@ h2 {
   [data-parallax] {
     transform: none !important;
   }
+
+  .anatomy-track {
+    height: auto;
+  }
+
+  .anatomy-pin {
+    display: block;
+    min-height: 0;
+    padding-block: 24px 0;
+  }
+
+  .anatomy-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .anatomy-figures {
+    width: 100%;
+    max-width: 380px;
+  }
+
+  .anatomy-figure--stock,
+  .anatomy-figure--plates {
+    display: none;
+  }
+
+  .anatomy-figure--registered {
+    display: block;
+    opacity: 1;
+  }
+
+  .anatomy-meta {
+    width: 100%;
+    max-width: 420px;
+  }
+
+  .stage-list {
+    display: none;
+  }
+
 }
