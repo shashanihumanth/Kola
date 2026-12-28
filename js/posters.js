@@ -1,5 +1,4 @@
 const SERIF = "'Instrument Serif', Georgia, serif";
-const SANS = "'Inter', Arial, sans-serif";
 const MONO = "'JetBrains Mono', monospace";
 
 const INK = '#141413';
@@ -20,14 +19,13 @@ export const STOCK_TONES = {
   'newsprint': '#E9E3D3',
 };
 
-export const POSTERS = [
+const POSTER_DATA = [
   {
     id: 'form-function',
     title: 'Form / Function',
     category: 'Exhibition',
     stock: 'Cotton Rag 320gsm',
     stockId: 'cotton-rag',
-    tone: STOCK_TONES['cotton-rag'],
     inkPasses: 4,
     finish: 'Deckled edge',
     turnaround: '5 working days',
@@ -39,7 +37,6 @@ export const POSTERS = [
     category: 'Botanical',
     stock: 'Cotton Rag 320gsm',
     stockId: 'cotton-rag',
-    tone: STOCK_TONES['cotton-rag'],
     inkPasses: 3,
     finish: 'Deckled edge',
     turnaround: '4 working days',
@@ -51,7 +48,6 @@ export const POSTERS = [
     category: 'Architectural',
     stock: 'Uncoated Natural 250gsm',
     stockId: 'uncoated-natural',
-    tone: STOCK_TONES['uncoated-natural'],
     inkPasses: 2,
     finish: 'Trimmed',
     turnaround: '3 working days',
@@ -63,7 +59,6 @@ export const POSTERS = [
     category: 'Typographic',
     stock: 'Recycled Kraft 300gsm',
     stockId: 'recycled-kraft',
-    tone: STOCK_TONES['recycled-kraft'],
     inkPasses: 3,
     finish: 'Uncoated',
     turnaround: '4 working days',
@@ -75,7 +70,6 @@ export const POSTERS = [
     category: 'Concert',
     stock: 'Newsprint 90gsm',
     stockId: 'newsprint',
-    tone: STOCK_TONES['newsprint'],
     inkPasses: 2,
     finish: 'Folded',
     turnaround: '2 working days',
@@ -87,7 +81,6 @@ export const POSTERS = [
     category: 'Cartographic',
     stock: 'Uncoated Natural 250gsm',
     stockId: 'uncoated-natural',
-    tone: STOCK_TONES['uncoated-natural'],
     inkPasses: 4,
     finish: 'Trimmed',
     turnaround: '5 working days',
@@ -95,30 +88,26 @@ export const POSTERS = [
   },
 ];
 
+export const POSTERS = POSTER_DATA.map((poster) => ({
+  ...poster,
+  tone: STOCK_TONES[poster.stockId],
+}));
+
 const svgOpen = () =>
   '<svg viewBox="0 0 500 707" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">';
 
 const svgWrap = (markup) => `${svgOpen()}${markup}</svg>`;
 
 function text(x, y, size, content, options = {}) {
-  const {
-    family = SERIF,
-    fill = INK,
-    anchor = 'start',
-    spacing = 0,
-    weight = 400,
-    opacity = 1,
-  } = options;
+  const { family = SERIF, fill = INK, anchor = 'start', spacing = 0 } = options;
   const attrs = [
     `x="${x}"`,
     `y="${y}"`,
     `font-family="${family}"`,
     `font-size="${size}"`,
     `fill="${fill}"`,
-    weight !== 400 ? `font-weight="${weight}"` : '',
     anchor !== 'start' ? `text-anchor="${anchor}"` : '',
     spacing ? `letter-spacing="${spacing}"` : '',
-    opacity !== 1 ? `fill-opacity="${opacity}"` : '',
   ]
     .filter(Boolean)
     .join(' ');
@@ -308,10 +297,10 @@ function makeItLoudPoster() {
 /* Resonance                                                           */
 /* ------------------------------------------------------------------ */
 
-function sinePath(y, amplitude, phase, phaseStep) {
-  let d = `M60 ${(y + Math.sin(phase) * amplitude).toFixed(1)}`;
+function sinePath(centerY, amplitude, phase, frequency) {
+  let d = `M60 ${(centerY + Math.sin(60 * frequency + phase) * amplitude).toFixed(1)}`;
   for (let x = 70; x <= 440; x += 10) {
-    const py = y + Math.sin(x / 34 + phase + x * phaseStep * 0.001) * amplitude;
+    const py = centerY + Math.sin(x * frequency + phase) * amplitude;
     d += ` L${x} ${py.toFixed(1)}`;
   }
   return d;
@@ -326,9 +315,9 @@ function resonancePoster() {
     rings.push(`<circle cx="250" cy="372" r="${r}" fill="none" stroke="${color}" stroke-width="${i % 4 === 0 ? 2 : 1.3}" stroke-opacity="0.85" ${dash}/>`);
   }
   const waves = [
-    sinePath(372, 34, 0.2, 2.2),
-    sinePath(372, 44, 1.7, 1.4),
-    sinePath(372, 24, 3.1, 2.8),
+    sinePath(372, 34, 0.2, 0.031),
+    sinePath(372, 44, 1.7, 0.036),
+    sinePath(372, 24, 3.1, 0.025),
   ]
     .map((d, index) => `<path d="${d}" fill="none" stroke="${index === 1 ? VERM : INK}" stroke-width="1.2" stroke-opacity="0.55"/>`)
     .join('');
@@ -415,8 +404,8 @@ function contourPoster() {
     `<circle cx="84" cy="548" r="5" fill="${VERM}"/>`,
     `<circle cx="250" cy="452" r="4" fill="${VERM}"/>`,
     `<circle cx="424" cy="330" r="5" fill="${VERM}"/>`,
-    text(76, 572, 10, 'A', { family: MONO, fill: VERM }),
-    text(432, 322, 10, 'B', { family: MONO, fill: VERM }),
+    text(76, 572, 10, 'A', { family: MONO, fill: INK }),
+    text(432, 322, 10, 'B', { family: MONO, fill: INK }),
     // north arrow
     `<path d="M444 244V196M437 208L444 196L451 208" fill="none" stroke="${INK}" stroke-width="1.4"/>`,
     text(444, 184, 9, 'N', { family: MONO, anchor: 'middle' }),

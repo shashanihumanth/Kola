@@ -1,7 +1,8 @@
 const PASS_MS = 2600;
 const FADE_MS = 520;
 const SHEET_LOOP_MS = 6400;
-const STATIC_T = 2790;
+// Mid-sheet frame with the vermilion ink pass, used for the reduced-motion still.
+const STATIC_FRAME_MS = 2790;
 
 const INKS = [
   { name: 'Key', rgb: [20, 20, 19] },
@@ -53,7 +54,7 @@ export function initHero() {
     let running = false;
     let inView = false;
     let frameId = 0;
-    let lastT = STATIC_T;
+    let lastT = STATIC_FRAME_MS;
 
     const syncSize = () => {
       const rect = canvas.getBoundingClientRect();
@@ -328,7 +329,7 @@ export function initHero() {
     };
 
     syncSize();
-    render(STATIC_T);
+    render(STATIC_FRAME_MS);
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -338,8 +339,8 @@ export function initHero() {
         } else {
           stop();
           if (reduceQuery.matches) {
-            lastT = STATIC_T;
-            render(STATIC_T);
+            lastT = STATIC_FRAME_MS;
+            render(STATIC_FRAME_MS);
           }
         }
       },
@@ -350,8 +351,8 @@ export function initHero() {
     const resizeObserver = new ResizeObserver(() => {
       syncSize();
       if (reduceQuery.matches) {
-        lastT = STATIC_T;
-        render(STATIC_T);
+        lastT = STATIC_FRAME_MS;
+        render(STATIC_FRAME_MS);
       } else {
         render(running ? performance.now() : lastT);
       }
@@ -361,8 +362,8 @@ export function initHero() {
     reduceQuery.addEventListener('change', () => {
       if (reduceQuery.matches) {
         stop();
-        lastT = STATIC_T;
-        render(STATIC_T);
+        lastT = STATIC_FRAME_MS;
+        render(STATIC_FRAME_MS);
       } else if (inView) {
         start();
       }

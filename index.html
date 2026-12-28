@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="styles.css">
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/CustomEase.min.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -54,7 +55,7 @@
             <svg class="crosshair" aria-hidden="true" focusable="false"><use href="#reg-mark"></use></svg>
             Bespoke commercial press &amp; fine-art print house
           </p>
-          <h1 class="wordmark" id="hero-title">Press</h1>
+          <h1 class="wordmark" id="hero-title" data-parallax="-10">Press</h1>
         </div>
         <div class="hero-body">
           <div class="hero-copy">
@@ -64,7 +65,7 @@
               <a class="btn btn-secondary" href="#posters">See the specimens</a>
             </div>
           </div>
-          <div class="hero-visual" data-hero-visual aria-hidden="true">
+          <div class="hero-visual" aria-hidden="true">
             <canvas id="press-canvas" width="600" height="600"></canvas>
             <svg class="hero-crop hero-crop--tl" data-parallax="18" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1" focusable="false">
               <path d="M1 1h14M1 1v14"/><circle cx="18" cy="18" r="4.5"/>
@@ -81,7 +82,7 @@
             <span class="hero-ghost" data-parallax="-12">Offset</span>
             <p class="hero-caption mono">
               <span data-ink-pass>Ink pass 01 — Key</span>
-              <span data-sheet-pass>Sheet 01</span>
+              <span>Sheet 01</span>
             </p>
           </div>
         </div>
@@ -124,6 +125,18 @@
             </div>
             <aside class="anatomy-meta">
               <p class="readout mono">Registration <span class="readout-value" data-readout>000%</span></p>
+              <div class="cmyk-target" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none" focusable="false">
+                  <g stroke-width="1.5">
+                    <g stroke="#00AEEF"><circle cx="18" cy="18" r="6"/><path d="M18 7v22M7 18h22"/></g>
+                    <g stroke="#EC008C"><circle cx="46" cy="18" r="6"/><path d="M46 7v22M35 18h22"/></g>
+                    <g stroke="#FFF200"><circle cx="18" cy="46" r="6"/><path d="M18 35v22M7 46h22"/></g>
+                    <g stroke="#141413"><circle cx="46" cy="46" r="6"/><path d="M46 35v22M35 46h22"/></g>
+                  </g>
+                  <circle cx="32" cy="32" r="1.5" fill="#141413"/>
+                </svg>
+                <p class="cmyk-target-label mono">CMYK target<br>Cyan · Magenta · Yellow · Key</p>
+              </div>
               <ol class="stage-list" aria-label="Anatomy stages">
                 <li data-step="stock"><span class="stage-index mono">01</span><span>Raw stock</span></li>
                 <li data-step="plates"><span class="stage-index mono">02</span><span>Four plates</span></li>
@@ -148,10 +161,10 @@
             <p class="lede">Six posters, one press. Filter by category, set a format, and open any sheet to read its specification.</p>
           </div>
         </div>
-        <div class="showcase-controls" data-showcase>
+        <div class="showcase-controls">
           <div class="control-group">
             <p class="control-label" id="filter-label">Category</p>
-            <div class="filter-row" role="group" aria-labelledby="filter-label" data-filters>
+            <div class="filter-row" role="group" aria-labelledby="filter-label">
               <button type="button" class="filter-chip" data-filter="All" aria-pressed="true">All</button>
               <button type="button" class="filter-chip" data-filter="Exhibition" aria-pressed="false">Exhibition</button>
               <button type="button" class="filter-chip" data-filter="Typographic" aria-pressed="false">Typographic</button>
@@ -163,7 +176,7 @@
           </div>
           <div class="control-group">
             <p class="control-label" id="format-label">Format</p>
-            <div class="format-row" role="radiogroup" aria-labelledby="format-label" data-formats>
+            <div class="format-row" role="radiogroup" aria-labelledby="format-label">
               <label class="format-option">
                 <input type="radio" name="format" value="A3" checked>
                 <span>A3</span>

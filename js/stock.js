@@ -1,4 +1,5 @@
 import { STOCK_TONES } from './posters.js';
+import { buildMailto } from './inquiry.js';
 
 const INK = '#141413';
 
@@ -56,15 +57,11 @@ function swatchSvg(id) {
     '<svg viewBox="0 0 84 48" preserveAspectRatio="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">' +
     `<rect width="84" height="48" fill="${tone}"/>` +
     `<path d="${darkFibers.join(' ')}" fill="none" stroke="${INK}" stroke-opacity="0.16" stroke-width="0.7" stroke-linecap="round"/>` +
-    `<path d="${lightFibers.join(' ')}" fill="none" stroke="#FFFFFF" stroke-opacity="0.4" stroke-width="0.7" stroke-linecap="round"/>` +
+    `<path d="${lightFibers.join(' ')}" fill="none" stroke="#FBFAF6" stroke-opacity="0.4" stroke-width="0.7" stroke-linecap="round"/>` +
     `<g fill="${INK}" fill-opacity="0.2">${specks.join('')}</g>` +
     `<rect x="0.5" y="0.5" width="83" height="47" fill="none" stroke="${INK}" stroke-opacity="0.18"/>` +
     '</svg>'
   );
-}
-
-function buildMailto(subject, lines) {
-  return `mailto:hello@press.example?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
 }
 
 export function initStock(getFormat) {

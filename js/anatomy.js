@@ -31,9 +31,10 @@ export function initAnatomy() {
     registered: track.querySelector('[data-stage="registered"]'),
   };
 
+  const platesData = formFunctionPlates();
   const plateLegend = track.querySelector('[data-plate-legend]');
   if (plateStack) {
-    plateStack.innerHTML = formFunctionPlates()
+    plateStack.innerHTML = platesData
       .map(
         (plate) =>
           `<div class="plate plate--${plate.key.toLowerCase()}" data-plate="${plate.key}">` +
@@ -43,7 +44,7 @@ export function initAnatomy() {
       .join('');
   }
   if (plateLegend) {
-    plateLegend.innerHTML = formFunctionPlates()
+    plateLegend.innerHTML = platesData
       .map(
         (plate) =>
           `<li><span class="plate-chip" style="background:${plate.color}"></span>${plate.key} — ${plate.label}</li>`
@@ -78,6 +79,12 @@ export function initAnatomy() {
 
   if (canPin) {
     gsap.registerPlugin(ScrollTrigger);
+    if (window.CustomEase) {
+      gsap.registerPlugin(window.CustomEase);
+      window.CustomEase.create('press', '0.22, 1, 0.36, 1');
+    }
+    const pressEase = window.CustomEase ? 'press' : 'power2.out';
+    const pressSnap = window.CustomEase ? 'press' : 'power4.inOut';
     const mm = gsap.matchMedia();
 
     mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
@@ -91,7 +98,7 @@ export function initAnatomy() {
       gsap.set(plates, { x: 0, y: 0, force3D: true });
       gsap.set(stockSheet, { x: 180, force3D: true });
 
-      timeline.to(stockSheet, { x: 0, duration: 0.3, ease: 'power2.out', force3D: true }, 0);
+      timeline.to(stockSheet, { x: 0, duration: 0.3, ease: pressEase, force3D: true }, 0);
       timeline.to(stock, { autoAlpha: 0, duration: 0.06 }, 0.27);
       timeline.to(platesFigure, { autoAlpha: 1, duration: 0.06 }, 0.27);
 
@@ -99,12 +106,12 @@ export function initAnatomy() {
         const offset = PLATE_OFFSETS[index % PLATE_OFFSETS.length];
         timeline.to(
           plate,
-          { x: offset.x, y: offset.y, duration: 0.2, ease: 'power2.inOut', force3D: true },
+          { x: offset.x, y: offset.y, duration: 0.2, ease: pressEase, force3D: true },
           0.36 + index * 0.02
         );
       });
 
-      timeline.to(plates, { x: 0, y: 0, duration: 0.12, ease: 'power4.inOut', force3D: true }, 0.76);
+      timeline.to(plates, { x: 0, y: 0, duration: 0.12, ease: pressSnap, force3D: true }, 0.76);
       timeline.to(platesFigure, { autoAlpha: 0, duration: 0.04 }, 0.88);
       timeline.to(registered, { autoAlpha: 1, duration: 0.04 }, 0.88);
       timeline.to({}, { duration: 0.08 }, 0.92);

@@ -16,7 +16,7 @@ Press is a single-page site for a bespoke commercial paper press and fine-art pr
 
 - A modern browser with JavaScript and ES modules
 - Python 3 for the local preview server
-- Network access for Google Fonts and GSAP 3 + ScrollTrigger from pinned CDNs
+- Network access for Google Fonts and GSAP 3 + ScrollTrigger + CustomEase from pinned CDNs
 
 ## Install
 
@@ -44,7 +44,9 @@ None. Fonts and GSAP load from pinned CDNs; the design tokens live in `styles.cs
 - `js/hero.js` — canvas offset press, parallax, reduced-motion frame
 - `js/anatomy.js` — pinned ScrollTrigger anatomy sequence
 - `js/posters.js` — poster data, plate layers and procedural inline-SVG artwork
-- `js/showcase.js` — filters, Format selector and poster dialog
+- `js/showcase.js` — filters and Format selector
+- `js/dialog.js` — poster dialog content, focus handling and inquiry link
+- `js/inquiry.js` — shared mailto builder
 - `js/stock.js` — stock swatches and prefilled inquiry links
 
 ## Development
