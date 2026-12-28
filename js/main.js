@@ -1,3 +1,5 @@
+import { initHero } from './hero.js';
+
 const header = document.querySelector('#site-header');
 const menuToggle = document.querySelector('.menu-toggle');
 const nav = document.querySelector('#site-nav');
@@ -33,3 +35,5 @@ if (menuToggle && nav) {
 
 const year = document.querySelector('[data-year]');
 if (year) year.textContent = String(new Date().getFullYear());
+
+initHero();
