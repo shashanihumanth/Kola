@@ -81,7 +81,7 @@
             <span class="hero-ghost" data-parallax="-12">Offset</span>
             <p class="hero-caption mono">
               <span data-ink-pass>Ink pass 01 — Key</span>
-              <span data-sheet-pass>Sheet 01 / 03</span>
+              <span data-sheet-pass>Sheet 01</span>
             </p>
           </div>
         </div>
@@ -218,6 +218,14 @@
         <div class="stock-table-wrap">
           <table class="stock-table">
             <caption class="visually-hidden">Press stock specifications</caption>
+            <colgroup>
+              <col>
+              <col>
+              <col>
+              <col>
+              <col>
+              <col>
+            </colgroup>
             <thead>
               <tr>
                 <th scope="col">Stock</th>
@@ -302,7 +310,7 @@
         <div class="footer-copy">
           <h2>Commission a run</h2>
           <p>Send the format, stock and finish. Press replies with a quote and turnaround.</p>
-          <a class="footer-email" href="mailto:hello@press.example?subject=Commission%20inquiry">hello@press.example</a>
+          <a class="footer-email" data-commission-inquire href="mailto:hello@press.example?subject=Commission%20inquiry">hello@press.example</a>
         </div>
         <p class="footer-wordmark" aria-hidden="true">Press</p>
       </div>
@@ -313,7 +321,7 @@
     </div>
   </footer>
 
-  <dialog class="poster-dialog" data-poster-dialog aria-labelledby="dialog-title">
+  <dialog class="poster-dialog" data-poster-dialog aria-labelledby="dialog-title" aria-modal="true">
     <div class="dialog-panel">
       <header class="dialog-head">
         <p class="section-label">
@@ -331,10 +339,11 @@
           <div class="dialog-sheet" data-dialog-sheet></div>
         </div>
         <div class="dialog-spec">
+          <svg class="crosshair dialog-stamp" aria-hidden="true" focusable="false"><use href="#reg-mark"></use></svg>
           <h2 id="dialog-title" data-dialog-title></h2>
           <p class="dialog-category mono" data-dialog-category></p>
           <dl class="spec-list" data-dialog-specs></dl>
-          <a class="btn btn-primary" data-dialog-inquire href="mailto:hello@press.example">Inquire about this poster</a>
+          <a class="btn btn-primary" data-dialog-inquire href="mailto:hello@press.example?subject=Poster%20inquiry">Inquire about this poster</a>
         </div>
       </div>
     </div>
